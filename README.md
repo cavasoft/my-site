@@ -2,7 +2,7 @@
 
 I build this site for fun and to learn, the same way I play guitar or swim.
 
-- **Live site:** https://cavasoft.abrdns.com/
+- **Live site on my cloud VM:** https://cavasoft.abrdns.com/
 - **GitHub Pages copy:** https://cavasoft.github.io/my-site/
 - **Source code:** https://github.com/cavasoft/my-site
 
