@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home lab access | Luca Cavallin</title>
+<meta name="description" content="Home lab access project: secure remote access to Proxmox.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="index.html">Home</a><a href="lab.html" aria-current="page">Home lab access</a></nav>
+<header><h1>Home lab access</h1><p class="role">Secure remote access to Proxmox</p></header>
+<p>A personal project: publish a website and reach my virtualization server remotely, without opening its management interface to the whole internet.</p>
+<h2>Architecture</h2>
+<div class="row"><div class="box"><strong>Public visitors</strong><span>Website over HTTPS</span></div><div class="box"><strong>Trusted networks and VPN</strong><span>Restricted management access</span></div></div><div class="down" aria-hidden="true">↓</div><div class="box"><strong>Cloud VM: Rocky Linux and Nginx</strong><span>Website and restricted reverse proxy</span></div><div class="down" aria-hidden="true">↓</div><div class="box"><strong>Private VPN (Tailscale)</strong><span>Encrypted link</span></div><div class="down" aria-hidden="true">↓</div><div class="box"><strong>Proxmox server</strong><span>On my home network</span></div>
+<p class="muted">Simplified on purpose: addresses, hostnames and ports are left out.</p>
+<h2>What I did</h2>
+<div class="card"><h3>Web and TLS</h3><ul><li>Served a static site with Nginx.</li><li>Enabled HTTPS with Let's Encrypt and Certbot, with automatic renewal.</li><li>Hid the Nginx version number.</li></ul></div>
+<div class="card"><h3>Access control</h3><ul><li>Limited open ports with cloud firewall rules.</li><li>Restricted the Proxmox reverse proxy with an Nginx allow list.</li><li>Connected the cloud VM to Proxmox over Tailscale.</li></ul></div>
+<div class="card"><h3>Verification</h3><ul><li>Scanned the public address with nmap: only the web ports were open.</li><li>Checked Nginx logs and saw unwanted requests being refused.</li></ul></div>
+<h2>Tools</h2><ul class="tags"><li>Rocky Linux</li><li>Nginx</li><li>Certbot</li><li>Tailscale</li><li>Proxmox</li><li>nmap</li></ul>
+<footer class="muted">© 2026 Luca Cavallin · <a href="https://www.linkedin.com/in/lccavallin">LinkedIn</a></footer>
+</main>
+</body>
+</html>
