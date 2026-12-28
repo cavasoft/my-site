@@ -18,13 +18,11 @@
 <h2>What I did</h2>
 <div class="card"><h3>Web and TLS</h3><ul><li>Served a static site with Nginx.</li><li>Enabled HTTPS with Let's Encrypt (automatic renewal) and hid the Nginx version number.</li></ul></div>
 <div class="card"><h3>Access control</h3><ul><li>Limited open ports with cloud firewall rules.</li><li>Restricted the Proxmox reverse proxy with an Nginx allow list.</li><li>Connected the cloud VM to Proxmox over Tailscale.</li></ul></div>
-<div class="card"><h3>Verification</h3><ul><li>Scanned the public address with nmap: only the web ports were open.</li></ul></div>
-<div class="card"><h3>Port check from outside</h3>
+<div class="card"><h3>Verification</h3><ul><li>Scanned the public address with nmap: only the web ports were open.
 <pre style="overflow-x:auto">$ nmap -Pn -p- cavasoft.abrdns.com
 PORT    STATE  SERVICE
 80/tcp  open   http
-443/tcp open   https</pre>
-<p class="muted">Shortened result: only the web ports are open.</p></div>
+443/tcp open   https</pre></li></ul></div>
 <footer class="muted">© 2026 Luca Cavallin · <a href="https://www.linkedin.com/in/lccavallin">LinkedIn</a></footer>
 </main>
 </body>
